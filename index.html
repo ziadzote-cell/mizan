@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ميزان">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/mizan-192.png">
 <title>ميزان — حاسبة الراتب والميزانية الشهرية</title>
 <meta name="claude:search" content="ميزان: حاسبة عربية تفاعلية لتقسيم الراتب والميزانية الشهرية. تدخل الدخل والالتزامات والمصاريف وهدف الادخار فتعرض توزيعاً ثلاثي الأبعاد على شكل حلقة ملونة تتحرك مع المؤشر، مع تنبيهات ذكية ومدة الوصول إلى الهدف. بتصميم داكن زجاجي يشبه إعلانات أبل.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
@@ -67,6 +73,23 @@ input:disabled{opacity:.45}
 .btn:active{transform:scale(.97)}.btn.primary{background:#fff;color:#000}.btn.ghost{background:transparent;color:#fff}
 .saved{font-size:.82rem;color:var(--mut)}
 .disc{font-size:.82rem;color:var(--mut);border-top:1px solid var(--line);padding-top:14px;margin:14px 0 0}
+.install-area{max-width:1180px;margin:0 auto 28px;padding:0 18px}
+.install-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 22px;border:1px solid rgba(48,209,88,.27);border-radius:26px;background:linear-gradient(115deg,rgba(48,209,88,.09),rgba(10,132,255,.07) 58%,rgba(255,255,255,.035));-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%)}
+.install-intro{display:flex;align-items:center;gap:15px;min-width:0}
+.install-icon{width:56px;height:56px;flex:0 0 56px;border-radius:17px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.install-icon img{display:block;width:100%;height:100%;object-fit:cover}
+.install-copy h2{font-size:1.1rem;line-height:1.35;margin:0 0 3px;font-weight:600}
+.install-copy p{font-size:.92rem;color:var(--mut);line-height:1.55;margin:0}
+.install-actions{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.install-actions .btn{padding:10px 20px}
+.install-help{margin-top:10px;padding:16px 20px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.045);color:var(--mut);animation:rise .28s ease both}
+.install-help[hidden]{display:none}
+.install-help h3{margin:0 0 8px;color:var(--ink);font-size:1rem}
+.install-help ol{margin:0;padding-inline-start:22px;display:grid;gap:6px}
+.install-help strong{color:var(--ink);font-weight:600}
+.install-status{margin:9px 2px 0;color:var(--mut);font-size:.84rem}
+@media(max-width:640px){.install-card{align-items:stretch;flex-direction:column;padding:17px}.install-actions{display:grid;grid-template-columns:1fr 1fr}.install-actions .btn{padding:10px 12px}.install-intro{align-items:flex-start}.install-icon{width:48px;height:48px;flex-basis:48px;border-radius:15px}.install-copy h2{font-size:1rem}.install-copy p{font-size:.85rem}.install-help{padding:15px;font-size:.9rem}}
+
 .toast{position:fixed;bottom:22px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:#fff;color:#000;padding:11px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}.toast.show{opacity:1}
 input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--e);outline-offset:2px}
 @media (max-width:480px){.item{grid-template-columns:1fr 96px 44px}.three{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
@@ -75,6 +98,30 @@ input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid 
 </head>
 <body>
 <header class="top"><h1>ميزان</h1><p>راتبك، موزّعاً بإتقان. أدخل دخلك وشاهد ميزانيتك تتشكّل أمامك، مع تنبيهات ذكية ومدة الوصول إلى هدفك.</p></header>
+<section class="install-area" aria-label="تحميل تطبيق ميزان">
+  <div class="install-card">
+    <div class="install-intro">
+      <div class="install-icon"><img src="./icons/mizan-192.png" alt=""></div>
+      <div class="install-copy">
+        <h2>ثبّت ميزان على جهازك</h2>
+        <p>افتحه كتطبيق من الشاشة الرئيسية، واستخدمه حتى دون اتصال بعد أول زيارة.</p>
+      </div>
+    </div>
+    <div class="install-actions">
+      <button class="btn primary" id="installBtn" type="button">تثبيت ميزان</button>
+      <button class="btn ghost" id="installHelpToggle" type="button" aria-expanded="false" aria-controls="installHelp">طريقة التثبيت</button>
+    </div>
+  </div>
+  <div class="install-help" id="installHelp" hidden>
+    <h3>إضافة ميزان إلى الشاشة الرئيسية</h3>
+    <ol>
+      <li><strong>iPhone وiPad:</strong> افتح الصفحة في Safari، اضغط «مشاركة»، ثم «إضافة إلى الشاشة الرئيسية» واضغط «إضافة».</li>
+      <li><strong>Android:</strong> افتح الصفحة في Chrome، واضغط القائمة ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+      <li><strong>الكمبيوتر:</strong> اختر أيقونة التثبيت بجوار شريط العنوان إذا ظهرت.</li>
+    </ol>
+  </div>
+  <p class="install-status" id="installStatus" aria-live="polite"></p>
+</section>
 <main class="grid">
 <aside class="stage">
   <div class="glass">
@@ -489,6 +536,63 @@ input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid 
   window.addEventListener('resize', size);
 
   load(); syncInputs(); size(); calc(); requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  var installPrompt = null;
+  var installButton = document.getElementById('installBtn');
+  var helpButton = document.getElementById('installHelpToggle');
+  var helpPanel = document.getElementById('installHelp');
+  var status = document.getElementById('installStatus');
+
+  function showHelp(open){
+    helpPanel.hidden = !open;
+    helpButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+    helpButton.textContent = open ? 'إخفاء التعليمات' : 'طريقة التثبيت';
+  }
+
+  window.addEventListener('beforeinstallprompt', function(event){
+    event.preventDefault();
+    installPrompt = event;
+  });
+
+  window.addEventListener('appinstalled', function(){
+    installPrompt = null;
+    installButton.textContent = 'تم تثبيت ميزان';
+    installButton.disabled = true;
+    status.textContent = 'تمت إضافة ميزان إلى جهازك.';
+  });
+
+  installButton.addEventListener('click', async function(){
+    if(!installPrompt){
+      showHelp(true);
+      status.textContent = 'اختر الخطوات المناسبة لجهازك من التعليمات أعلاه.';
+      return;
+    }
+    try{
+      installPrompt.prompt();
+      var choice = await installPrompt.userChoice;
+      status.textContent = choice && choice.outcome === 'accepted'
+        ? 'بدأ تثبيت ميزان على جهازك.'
+        : 'يمكنك تثبيت ميزان لاحقاً من قائمة المتصفح.';
+    }catch(error){
+      showHelp(true);
+      status.textContent = 'اختر الخطوات المناسبة لجهازك من التعليمات أعلاه.';
+    }
+    installPrompt = null;
+  });
+
+  helpButton.addEventListener('click', function(){
+    showHelp(helpPanel.hidden);
+  });
+
+  if('serviceWorker' in navigator && location.protocol === 'https:'){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    });
+  }
 })();
 </script>
 </body>
